@@ -1,0 +1,8 @@
+init(r): argc argv [
+    print(_): "China utilities for Moscow. Launch with run(status): \"NAME\" [arguments ...]."
+    print(_): "cal cat cd chmod chown cp date dd df dmesg du echo"
+    print(_): "grep head kill less ls make mkdir more mount"
+    print(_): "mv passwd pkill ps pwd reguser rm rmdir stat tail touch"
+    print(_): "tree uname uptime wc who whoami"
+    set(r): 0
+]

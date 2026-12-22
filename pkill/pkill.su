@@ -1,0 +1,23 @@
+$include "../common.su"
+
+init(r): argc argv [
+    if(_): {argc != 1} [ china_error(r): "usage: pkill TASK_NAME" return(r): r ]
+    at(name): argv 0
+    if(_): {name = ""} [ china_error(r): "usage: pkill TASK_NAME" return(r): r ]
+    task_list(rows):
+    len(n): rows
+    set(i): 0
+    set(r): 1
+    while(_): {i < n} [
+        at(row): rows i
+        at(label): row 1
+        at(allowed): row 5
+        if(_): {label = name && allowed} [
+            at(id): row 0
+            task_control(status): id "stop"
+            if(_): {status = 0} [ set(r): 0 ]
+        ]
+        add(i): i 1
+    ]
+    if(_): {r != 0} [ print(_): "pkill: no matching task could be stopped" ]
+]
